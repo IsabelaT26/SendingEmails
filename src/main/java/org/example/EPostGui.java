@@ -1,12 +1,16 @@
 package org.example;
 
+import jakarta.mail.AuthenticationFailedException;
+import jakarta.mail.MessagingException;
+import jakarta.mail.SendFailedException;
+import jakarta.mail.internet.AddressException;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class EPostGui {
 
     public static void main(String[] args){
-
 
         JFrame frame = new JFrame("Epost");
         JPanel panel = new JPanel(new BorderLayout(0, 12));
@@ -50,6 +54,19 @@ public class EPostGui {
 
 
         sendButton.addActionListener(event -> {
+            try {
+                EmailSender.sendMessage(new EmailEntry(usernameField.getText(), passwordField.getText(), fromField.getText(), toField.getText(), subjectField.getText(), messageArea.getText()));
+            } catch (AddressException e) {
+                JOptionPane.showMessageDialog(frame, "One of the email adresses is incorrect!");
+            } catch (AuthenticationFailedException e) {
+                JOptionPane.showMessageDialog(frame, "Incorrect username or password!");
+            } catch (SendFailedException e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(frame, "The email could not be sent.");
+            } catch (MessagingException e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(frame, "A mail error occurred. Check the console for details.");
+            }
 
         });
 
