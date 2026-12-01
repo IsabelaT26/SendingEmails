@@ -43,7 +43,7 @@ public class EPostGui {
         JTextField serverField = new JTextField();
         JTextField portField = new JTextField();
         JTextField usernameField = new JTextField();
-        JTextField passwordField = new JTextField();
+        JPasswordField passwordField = new JPasswordField();
         JTextField fromField = new JTextField();
         JTextField toField = new JTextField();
         JTextField subjectField = new JTextField();
