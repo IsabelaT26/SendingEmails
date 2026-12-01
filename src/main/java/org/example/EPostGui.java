@@ -1,0 +1,95 @@
+package org.example;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class EPostGui {
+
+    public static void main(String[] args){
+
+
+        JFrame frame = new JFrame("Epost");
+        JPanel panel = new JPanel(new BorderLayout(0, 12));
+        panel.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+
+        JPanel fieldsPanel = new JPanel(new GridLayout(7, 2, 8, 8));
+
+        JTextArea entriesArea = new JTextArea(10, 40);
+        entriesArea.setEditable(false);
+        entriesArea.setLineWrap(true);
+        entriesArea.setWrapStyleWord(true);
+
+        JScrollPane scrollPane = new JScrollPane(entriesArea);
+
+        JFrame entriesFrame = new JFrame("Epost");
+        entriesFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        entriesFrame.add(scrollPane);
+        entriesFrame.setSize(600, 500);
+        entriesFrame.setLocationRelativeTo(frame);
+
+        JLabel server = new JLabel("Server");
+        JLabel port = new JLabel("Port");
+        JLabel username = new JLabel("Username");
+        JLabel password = new JLabel("Password");
+        JLabel from = new JLabel("From");
+        JLabel to = new JLabel("To");
+        JLabel subject = new JLabel("Subject");
+        JLabel message = new JLabel("Message");
+
+        JTextField serverField = new JTextField();
+        JTextField portField = new JTextField();
+        JTextField usernameField = new JTextField();
+        JTextField passwordField = new JTextField();
+        JTextField fromField = new JTextField();
+        JTextField toField = new JTextField();
+        JTextField subjectField = new JTextField();
+        JTextArea messageArea = new JTextArea();
+
+
+        JButton sendButton = new JButton();
+
+
+        sendButton.addActionListener(event -> {
+
+        });
+
+
+        fieldsPanel.add(server);
+        fieldsPanel.add(serverField);
+        fieldsPanel.add(port);
+        fieldsPanel.add(portField);
+        fieldsPanel.add(username);
+        fieldsPanel.add(usernameField);
+        fieldsPanel.add(password);
+        fieldsPanel.add(passwordField);
+        fieldsPanel.add(from);
+        fieldsPanel.add(fromField);
+        fieldsPanel.add(to);
+        fieldsPanel.add(toField);
+        fieldsPanel.add(subject);
+        fieldsPanel.add(subjectField);
+        panel.add(fieldsPanel, BorderLayout.NORTH);
+
+        JPanel commentPanel = new JPanel(new BorderLayout(0, 4));
+        messageArea.setLineWrap(true);
+        messageArea.setWrapStyleWord(true);
+        commentPanel.add(message, BorderLayout.NORTH);
+        commentPanel.add(new JScrollPane(messageArea), BorderLayout.CENTER);
+        panel.add(commentPanel, BorderLayout.CENTER);
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        sendButton.setText("Send");
+        buttonPanel.add(sendButton);
+        panel.add(buttonPanel, BorderLayout.SOUTH);
+
+
+
+        frame.setSize(600,500);
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.add(panel);
+        frame.setVisible(true);
+    }
+
+}
+
