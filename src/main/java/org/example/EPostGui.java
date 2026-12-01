@@ -40,8 +40,12 @@ public class EPostGui {
         JLabel subject = new JLabel("Subject");
         JLabel message = new JLabel("Message");
 
-        JTextField serverField = new JTextField();
-        JTextField portField = new JTextField();
+        JTextField serverField = new JTextField("smtp.gmail.com");
+        serverField.setEditable(false);
+
+        JTextField portField = new JTextField("587");
+        portField.setEditable(false);
+
         JTextField usernameField = new JTextField();
         JPasswordField passwordField = new JPasswordField();
         JTextField fromField = new JTextField();
@@ -56,6 +60,14 @@ public class EPostGui {
         sendButton.addActionListener(event -> {
             try {
                 EmailSender.sendMessage(new EmailEntry(usernameField.getText(), passwordField.getText(), fromField.getText(), toField.getText(), subjectField.getText(), messageArea.getText()));
+
+                usernameField.setText("");
+                passwordField.setText("");
+                fromField.setText("");
+                toField.setText("");
+                subjectField.setText("");
+                messageArea.setText("");
+
             } catch (AddressException e) {
                 JOptionPane.showMessageDialog(frame, "One of the email adresses is incorrect!");
             } catch (AuthenticationFailedException e) {

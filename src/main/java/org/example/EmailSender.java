@@ -12,9 +12,14 @@ public class EmailSender {
 
 
     public static void sendMessage(EmailEntry entry) throws MessagingException {
-        Message message = new MimeMessage(getEmailSession(entry));
+        sendMessage(entry, getEmailSession(entry));
+    }
+
+    public static void sendMessage(EmailEntry entry, Session session) throws MessagingException {
+        Message message = new MimeMessage(session);
         message.setFrom(new InternetAddress(entry.getEmailFrom()));
-        message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(entry.getEmailTo()));
+        message.setRecipients(
+                Message.RecipientType.TO, InternetAddress.parse(entry.getEmailTo()));
         message.setSubject(entry.getSubject());
         message.setText(entry.getMessage());
         Transport.send(message);
@@ -24,7 +29,7 @@ public class EmailSender {
     private static Session getEmailSession(EmailEntry entry) {
         return Session.getInstance(getGmailProperties(), new Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(entry.getEmailFrom(), entry.getPassword());
+                return new PasswordAuthentication(entry.getUserName(), entry.getPassword());
             }
         });
     }
