@@ -36,6 +36,9 @@ public class EmailSender {
         prop.put("mail.smtp.host", SERVER);
         prop.put("mail.smtp.port", PORT);
         prop.put("mail.smtp.ssl.trust", SERVER);
+        prop.put("mail.smtp.connectiontimeout", "10000");
+        prop.put("mail.smtp.timeout", "10000");
+        prop.put("mail.smtp.writetimeout", "10000");
         return prop;
     }
 }
