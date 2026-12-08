@@ -41,10 +41,8 @@ public class EPostGui {
         JLabel message = new JLabel("Message");
 
         JTextField serverField = new JTextField("smtp.gmail.com");
-        serverField.setEditable(false);
 
         JTextField portField = new JTextField("587");
-        portField.setEditable(false);
 
         JTextField usernameField = new JTextField();
         JPasswordField passwordField = new JPasswordField();
@@ -59,7 +57,28 @@ public class EPostGui {
 
         sendButton.addActionListener(event -> {
             try {
-                EmailSender.sendMessage(new EmailEntry(usernameField.getText(), passwordField.getText(), fromField.getText(), toField.getText(), subjectField.getText(), messageArea.getText()));
+                String serverString = serverField.getText().strip();
+
+                if (serverString.isEmpty()) {
+                    JOptionPane.showMessageDialog(frame, "Enter an SMTP server.");
+                    return;
+                }
+
+                int portNumber;
+                try {
+                    portNumber = Integer.parseInt(portField.getText().strip());
+                    if (portNumber < 1 || portNumber > 65535) {
+                        throw new NumberFormatException();
+                    }
+                } catch (NumberFormatException e) {
+                    JOptionPane.showMessageDialog(frame, "Enter a port number from 1 to 65535.");
+                    return;
+                }
+
+                EmailEntry entry = new EmailEntry(usernameField.getText(),new String(passwordField.getPassword()),
+                        fromField.getText(), toField.getText(), subjectField.getText(), messageArea.getText());
+
+                EmailSender.sendMessage(entry, serverString, portNumber);
 
                 usernameField.setText("");
                 passwordField.setText("");
