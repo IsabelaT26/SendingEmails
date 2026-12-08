@@ -12,6 +12,8 @@ import java.util.Properties;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+//this test was created by AI, however the program was also tested manually.
+
 class EmailSenderTest {
 
     @RegisterExtension
