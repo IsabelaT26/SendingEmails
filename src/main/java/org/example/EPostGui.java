@@ -8,6 +8,8 @@ import jakarta.mail.internet.AddressException;
 import javax.swing.*;
 import java.awt.*;
 
+//This GUI was created with the help of AI since i am not very familiar with swing.
+
 public class EPostGui {
 
     public static void main(String[] args){

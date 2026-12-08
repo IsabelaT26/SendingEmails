@@ -12,10 +12,8 @@ import jakarta.mail.internet.MimeMessage;
 
 import java.util.Properties;
 
-/** Sends email through an SMTP server using JakartaMail */
 public class EmailSender {
 
-    /** Creates a session using the server and port entered in the GUI. */
     public static void sendMessage(EmailEntry entry, String server, int port)
             throws MessagingException {
         boolean useAuthentication = !entry.getUserName().isBlank();
@@ -24,7 +22,6 @@ public class EmailSender {
         Session session;
         if (useAuthentication) {
             session = Session.getInstance(properties, new Authenticator() {
-                /** Supplies the credentials entered by the user. */
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
                     return new PasswordAuthentication(
@@ -38,7 +35,6 @@ public class EmailSender {
         sendMessage(entry, session);
     }
 
-    /** Builds and sends the message using the supplied session. */
     public static void sendMessage(EmailEntry entry, Session session)
             throws MessagingException {
         String from = entry.getEmailFrom().strip();
@@ -68,7 +64,6 @@ public class EmailSender {
         Transport.send(message);
     }
 
-    /** Configures the SMTP connection, authentication, TLS, and timeouts. */
     private static Properties createSmtpProperties(
             String server, int port, boolean useAuthentication) {
         Properties properties = new Properties();
